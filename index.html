@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SUMNEXORA — needs a Node.js server</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#04050d;color:#ece9ff;font-family:system-ui,sans-serif}main{max-width:560px;padding:28px}h1{letter-spacing:.12em}code{background:#161236;padding:2px 7px;border-radius:6px}a{color:#22d3ee}li{margin:8px 0;line-height:1.5}.b{border-left:3px solid #a855f7;padding-left:14px;color:#c9c6ee}</style></head>
+<body><main>
+<h1>SUMNEXORA</h1>
+<p><b>This is not the panel itself.</b> You opened a static-hosting copy of the project files. The SUMNEXORA Admin Panel is a <b>Node.js + PostgreSQL</b> application (Next.js), so it cannot run on a static page host such as BrewPage, GitHub Pages or Netlify Drop.</p>
+<p class="b">এটা স্ট্যাটিক হোস্টিং (যেমন BrewPage) — এখানে প্যানেল চলবে না। প্যানেলের জন্য Node.js সার্ভার ও PostgreSQL লাগে। নিচের ধাপে Render-এ ডিপ্লয় করুন।</p>
+<ol>
+<li>Put this project in a GitHub repository (upload the ZIP — the included workflow extracts it automatically).</li>
+<li>In Render choose <b>New → Blueprint</b> and select the repository (<code>render.yaml</code> creates the web service, database and worker).</li>
+<li>Set <code>PUBLIC_PANEL_URL</code>, open the Render URL, register — the first verified account becomes Owner.</li>
+</ol>
+<p>Full guide: <code>README.md</code>.</p>
+</main></body></html>
