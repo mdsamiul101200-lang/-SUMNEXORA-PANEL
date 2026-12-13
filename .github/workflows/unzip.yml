@@ -17,34 +17,35 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Find and Unzip Archive
+      - name: Unzip Project Files
         run: |
           ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "No ZIP file found!"
+            echo "ZIP file not found"
             exit 0
           fi
-          echo "Extracting $ZIP_FILE..."
-          unzip -o -q "$ZIP_FILE" -d temp_extracted
           
-          SUBDIR=$(find temp_extracted -mindepth 1 -maxdepth 1 -type d)
-          COUNT=$(find temp_extracted -mindepth 1 -maxdepth 1 | wc -l)
+          unzip -o -q "$ZIP_FILE" -d temp_dir
+          
+          # যদি একটি ফোল্ডারের ভেতরে সব ফাইল থাকে তবে সেটি বের করবে
+          SUBDIR=$(find temp_dir -mindepth 1 -maxdepth 1 -type d)
+          COUNT=$(find temp_dir -mindepth 1 -maxdepth 1 | wc -l)
           if [ "$COUNT" -eq 1 ] && [ -n "$SUBDIR" ]; then
             cp -rf "$SUBDIR"/. .
           else
-            cp -rf temp_extracted/. .
+            cp -rf temp_dir/. .
           fi
           
-          rm -rf temp_extracted
+          # এরর এড়াতে ZIP-এর ভেতরের পুরনো workflow ফাইল বাদ দেওয়া হচ্ছে
+          rm -rf temp_dir
           rm -f "$ZIP_FILE"
+          rm -f .github/workflows/extract-project.yml
 
-      - name: Commit and Push Extracted Files
+      - name: Push Extracted Files
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
           git add -A
-          git commit -m "Extract project files" || echo "Nothing to commit"
-          git push origin main
+          git commit -m "Unzipped project files" || exit 0
+          git push
