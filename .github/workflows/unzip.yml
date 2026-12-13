@@ -17,18 +17,19 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Find and Unzip Archive
         run: |
-          ZIP_FILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "কোনো ZIP ফাইল পাওয়া যায়নি!"
+            echo "No ZIP file found!"
             exit 0
           fi
           echo "Extracting $ZIP_FILE..."
-          unzip -o "$ZIP_FILE" -d temp_extracted
+          unzip -o -q "$ZIP_FILE" -d temp_extracted
           
-          # যদি ZIP-এর ভেতরে একটি সিঙ্গেল মেইন ফোল্ডার থাকে তবে সেটি হ্যান্ডেল করবে
           SUBDIR=$(find temp_extracted -mindepth 1 -maxdepth 1 -type d)
           COUNT=$(find temp_extracted -mindepth 1 -maxdepth 1 | wc -l)
           if [ "$COUNT" -eq 1 ] && [ -n "$SUBDIR" ]; then
@@ -43,7 +44,7 @@ jobs:
       - name: Commit and Push Extracted Files
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@https://github.com"
+          git config --global user.email "41898282+github-actions[bot]@https://github.com"
           git add -A
-          git commit -m "Extract project files from zip" || echo "No changes to commit"
-          git push
+          git commit -m "Extract project files" || echo "Nothing to commit"
+          git push origin main
